@@ -32,10 +32,10 @@ defaults:
   host: 0.0.0.0
   served_model_name: nvidia/MiniMax-M3-NVFP4
   tensor_parallel: 4
-  gpu_memory_utilization: 0.80
-  max_model_len: 262144
+  gpu_memory_utilization: 0.90
+  max_model_len: 400000
   max_num_batched_tokens: 8192
-  max_num_seqs: 4
+  max_num_seqs: 8
   target_model: /root/.cache/huggingface/hub/models--nvidia--MiniMax-M3-NVFP4/snapshots/901464083161bf8612a29ff7ad29914cd4ab4a85
   draft_model: /root/.cache/huggingface/hub/models--nvidia--MiniMax-M3-DSpark/snapshots/e82db0e1895bc4e0c339ce670b2b553899a57f59
   num_speculative_tokens: 8
@@ -71,4 +71,6 @@ command: |
       --reasoning-parser minimax_m3 \
       --enable-auto-tool-choice \
       --tool-call-parser minimax_m3 \
-      --speculative-config '{{"method":"dspark","model":"{draft_model}","num_speculative_tokens":{num_speculative_tokens}}}'
+      --speculative-config '{{"method":"dspark","model":"{draft_model}","num_speculative_tokens":{num_speculative_tokens}}}' \
+      --enable-prefix-caching \
+      --enable-prompt-tokens-details
